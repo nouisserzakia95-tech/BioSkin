@@ -1,738 +1,321 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nomenclature BioSkin</title>
-
+<title>Nomenclature détaillée – BioSkin</title>
 <style>
-:root {
-    --bg: #f9ede1;
-    --brown: #754a2b;
-    --brown-light: #b18a67;
-    --cream: #fffaf5;
-    --text: #493321;
+:root{
+  --bg:#f6efe6; --card:#fffdf9; --ink:#3b2a1e; --mut:#8a7260; --line:#d9c4ae;
+  --l0:#4a2f1d; --l1:#2e7d4f; --l2:#1b7f8f; --l3:#3b5bb5; --l4:#7a4fb0; --l5:#c0661a; --l6:#b03a66; --l7:#5f6b7a; --l8:#8a7a00;
 }
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 35px 20px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-}
-
-h1 {
-    text-align: center;
-    color: var(--brown);
-    font-family: Georgia, serif;
-    font-size: 30px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #98765a;
-    margin-bottom: 30px;
-}
-
-.legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 30px;
-}
-
-.legend span {
-    padding: 8px 15px;
-    border-radius: 20px;
-    background: var(--cream);
-    border: 1px solid #d8bda5;
-    font-size: 13px;
-}
-
-.tree {
-    max-width: 1150px;
-    margin: auto;
-    overflow-x: auto;
-}
-
-ul {
-    list-style: none;
-    padding-left: 28px;
-    margin: 0;
-    border-left: 2px solid #c4a181;
-}
-
-.tree > ul {
-    padding-left: 0;
-    border: none;
-}
-
-li {
-    position: relative;
-    padding: 12px 0 5px 25px;
-}
-
-li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 30px;
-    width: 22px;
-    border-top: 2px solid #c4a181;
-}
-
-.tree > ul > li::before {
-    display: none;
-}
-
-details {
-    width: fit-content;
-    min-width: 340px;
-    max-width: 650px;
-}
-
-summary {
-    list-style: none;
-    cursor: pointer;
-}
-
-summary::-webkit-details-marker {
-    display: none;
-}
-
-.node {
-    background: var(--cream);
-    border: 1px solid #c5a487;
-    border-left: 5px solid var(--brown);
-    border-radius: 10px;
-    padding: 13px 17px;
-    box-shadow: 0 3px 7px #754a2b12;
-    transition: 0.2s;
-}
-
-
-.root {
-    background: var(--brown);
-    color: white;
-    border: none;
-    border-left: 6px solid #b18a67;
-    padding: 20px;
-}
-
-.root .code,
-.root .info {
-    color: white;
-}
-
-.heading {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 9px;
-}
-
-.code {
-    color: var(--brown);
-    font-weight: bold;
-    font-size: 16px;
-}
-
-.designation {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.level {
-    font-size: 11px;
-    background: #ead7c5;
-    color: #754a2b;
-    padding: 4px 8px;
-    border-radius: 12px;
-}
-
-.root .level {
-    background: #fffaf5;
-}
-
-.info {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-    color: #82664d;
-    font-size: 12px;
-}
-
-.info span {
-    background: #f3e5d8;
-    padding: 5px 8px;
-    border-radius: 5px;
-}
-
-.root .info span {
-    background: #8c674b;
-    color: white;
-}
-
-.type {
-    font-weight: bold;
-}
-
-.arrow {
-    margin-left: 8px;
-    color: #a17a56;
-    font-size: 12px;
-}
-
-details[open] > summary .arrow {
-    display: inline-block;
-    transform: rotate(90deg);
-}
-
-.leaf {
-    display: block;
-    padding: 14px 17px;
-    background: #fffaf5;
-    border: 1px solid #d4bda8;
-    border-left: 5px solid #b18a67;
-    border-radius: 10px;
-    min-width: 340px;
-    max-width: 650px;
-}
-
-.footer {
-    text-align: center;
-    color: #98765a;
-    margin-top: 40px;
-    font-size: 12px;
-}
-
-@media(max-width:600px) {
-    body { padding: 20px 10px; }
-    details, .leaf { min-width: 310px; }
-}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 16px;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto}
+header{text-align:center;margin-bottom:22px}
+h1{margin:0 0 6px;font-size:32px;color:var(--l0);letter-spacing:.5px}
+header p{margin:0;color:var(--mut)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;text-align:center;min-width:110px}
+.stat b{display:block;font-size:24px;color:var(--l1)}
+.stat span{font-size:12px;color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.lvls,.types,.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.lv-chip{color:#fff;font-size:12px;padding:5px 11px;border-radius:14px;font-weight:600}
+.t{font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;white-space:nowrap}
+.t.PF{background:#dff1e3;color:#1f6b3b}.t.SF{background:#dfe9f7;color:#2a4f86}
+.t.MP{background:#f7e8d2;color:#8a5413}.t.EMB{background:#efe1f5;color:#6b3a85}
+button{border:1px solid var(--l0);background:#fff;color:var(--l0);padding:7px 14px;border-radius:18px;cursor:pointer;font-size:13px}
+button:hover,button.on{background:var(--l0);color:#fff}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:26px;padding-left:18px;border-left:2px dotted var(--line)}
+.tree li{position:relative;margin:7px 0}
+.tree ul>li::before{content:"";position:absolute;left:-18px;top:21px;width:18px;border-top:2px dotted var(--line)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;background:#fff;border:1px solid #eadccb;border-left:6px solid var(--c);border-radius:10px;padding:8px 12px;transition:.15s}
+.row:hover{box-shadow:0 3px 10px rgba(74,47,29,.12);transform:translateX(2px)}
+.lv{background:var(--c);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
+.code{font-weight:700;color:var(--c)}
+.nm{flex:1;min-width:140px}
+.q{font-size:12px;color:var(--mut);background:#f6efe6;padding:3px 9px;border-radius:10px}
+summary .row::after{content:"▾";color:var(--c);font-size:15px;transition:.2s}
+details:not([open])>summary .row::after{transform:rotate(-90deg)}
+.sh{font-size:11px;background:#fff3c4;color:#7a5a00;padding:3px 8px;border-radius:10px}
+.tree>li{margin-bottom:24px;padding-bottom:20px;border-bottom:2px solid var(--line)}
+.tree>li:last-child{border:0;margin:0;padding:0}
+.cnt{font-size:11px;color:var(--mut)}
+.row.l0{padding:12px 16px;font-size:18px}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+@media(max-width:600px){.tree ul{margin-left:8px;padding-left:10px}.tree ul>li::before{left:-10px;width:10px}h1{font-size:24px}.row{font-size:13px}}
 </style>
 </head>
-
 <body>
-
-<h1>Nomenclature arborescente BioSkin</h1>
-<p class="subtitle">
-    Coffret BioSkin Soin Naturel — COF-100
-    <br>Structure hiérarchique sur 5 niveaux
-</p>
-
-<div class="legend">
-    <span>PF : Produit fini</span>
-    <span>SF : Produit semi-fini</span>
-    <span>MP : Matière première</span>
-    <span>Atelier : Fabrication interne</span>
+<div class="wrap">
+<header>
+  <h1>Nomenclature multi-niveaux – BioSkin</h1>
+  <p>Tous les produits finis et coffrets, décomposés jusqu'aux matières premières</p>
+</header>
+ 
+<div class="stats" id="stats"></div>
+ 
+<div class="panel">
+  <h3>Niveaux hiérarchiques</h3>
+  <div class="lvls" id="lvls"></div>
+  <h3 style="margin-top:14px">Types d'articles</h3>
+  <div class="types">
+    <span class="t PF">PF – Produit fini</span><span class="t SF">SF – Semi-fini</span>
+    <span class="t MP">MP – Matière première</span><span class="t EMB">EMB – Emballage</span>
+  </div>
 </div>
-
-<div class="tree">
-<ul>
-
-<!-- PRODUIT PRINCIPAL -->
-<li>
-<details open>
-<summary>
-<div class="node root">
-    <div class="heading">
-        <span class="code">COF-100</span>
-        <span class="designation">Coffret BioSkin Soin Naturel</span>
-        <span class="level">N0</span>
-    </div>
-    <div class="info">
-        <span>Produit fini (PF)</span>
-        <span>Unité : pièce</span>
-        <span>Fabrication : Atelier</span>
-    </div>
+ 
+<div class="panel">
+  <h3>Affichage</h3>
+  <div class="ctrl" id="ctrl"></div>
 </div>
-</summary>
-
-<ul>
-
-<!-- CREME -->
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">CRM-10</span>
-        <span class="designation">Crème visage aloe vera 50 g conditionnée</span>
-        <span class="level">N1</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>Quantité : 1 pce</span>
-        <span class="type">SF</span>
-        <span>Fournisseur : Atelier</span>
-    </div>
+ 
+<div class="panel"><ul class="tree" id="tree"></ul></div>
+<footer>BioSkin – Gestion de production · ♻ partagé = article utilisé dans plusieurs produits · quantités par unité du parent (exemple illustratif)</footer>
 </div>
-</summary>
-
-<ul>
-
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">BCR-11</span>
-        <span class="designation">Base crème émulsionnée</span>
-        <span class="level">N2</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,05 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-
-<ul>
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">PGR-111</span>
-        <span class="designation">Phase grasse</span>
-        <span class="level">N3</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,5 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-<ul>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">HOL-1111</span>
-        <span class="designation">Huile d'olive vierge</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,6 kg / parent</span>
-        <span>MP</span>
-        <span>Fournisseur : F01</span>
-    </div>
-</div>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">BKA-1112</span>
-        <span class="designation">Beurre de karité</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,4 kg / parent</span>
-        <span>MP</span>
-        <span>Fournisseur : F03</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">PAQ-112</span>
-        <span class="designation">Phase aqueuse</span>
-        <span class="level">N3</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,5 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-<ul>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">GAL-1121</span>
-        <span class="designation">Gel d'aloe vera</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,7 kg / parent</span>
-        <span>MP</span>
-        <span>F02</span>
-    </div>
-</div>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">EAU-1122</span>
-        <span class="designation">Eau déminéralisée</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,3 L / parent</span>
-        <span>MP</span>
-        <span>F05</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-</ul>
-</details>
-</li>
-
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">EVC-12</span>
-        <span class="designation">Extrait de camomille</span>
-        <span class="level">N2</span>
-    </div>
-    <div class="info">
-        <span>0,002 kg / parent</span>
-        <span>MP</span>
-        <span>F04</span>
-    </div>
-</div>
-</li>
-
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">POT-13</span>
-        <span class="designation">Pot en verre 50 ml</span>
-        <span class="level">N2</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>MP</span>
-        <span>F06</span>
-    </div>
-</div>
-</li>
-
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">ETQ-14</span>
-        <span class="designation">Étiquette crème</span>
-        <span class="level">N2</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>MP</span>
-        <span>F07</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-
-<!-- SAVON -->
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">SAV-20</span>
-        <span class="designation">Savon naturel à l'huile d'olive 100 g</span>
-        <span class="level">N1</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-
-<ul>
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">PSA-21</span>
-        <span class="designation">Pâte de savon</span>
-        <span class="level">N2</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,1 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-<ul>
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">SAP-211</span>
-        <span class="designation">Huile saponifiée</span>
-        <span class="level">N3</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,95 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-<ul>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">HOL-1111</span>
-        <span class="designation">Huile d'olive vierge</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,85 kg / parent</span>
-        <span>MP</span>
-        <span>F01</span>
-    </div>
-</div>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">SOU-2112</span>
-        <span class="designation">Soude de saponification</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,12 kg / parent</span>
-        <span>MP</span>
-        <span>F05</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">EVL-212</span>
-        <span class="designation">Extrait de lavande</span>
-        <span class="level">N3</span>
-    </div>
-    <div class="info">
-        <span>0,03 kg / parent</span>
-        <span>MP</span>
-        <span>F04</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">EMS-22</span>
-        <span class="designation">Emballage papier kraft (savon)</span>
-        <span class="level">N2</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>MP</span>
-        <span>F07</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-
-<!-- SHAMPOING -->
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">SHA-30</span>
-        <span class="designation">Shampoing aloe-romarin 250 ml</span>
-        <span class="level">N1</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-
-<ul>
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">BSH-31</span>
-        <span class="designation">Base lavante</span>
-        <span class="level">N2</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,25 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-<ul>
-<li>
-<details open>
-<summary>
-<div class="node">
-    <div class="heading">
-        <span class="code">BTE-311</span>
-        <span class="designation">Base tensioactive végétale</span>
-        <span class="level">N3</span>
-        <span class="arrow">▶</span>
-    </div>
-    <div class="info">
-        <span>0,9 kg / parent</span>
-        <span>SF</span>
-        <span>Atelier</span>
-    </div>
-</div>
-</summary>
-<ul>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">GAL-1121</span>
-        <span class="designation">Gel d'aloe vera</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,4 kg / parent</span>
-        <span>MP</span>
-        <span>F02</span>
-    </div>
-</div>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">TEN-3112</span>
-        <span class="designation">Tensioactif doux d'origine coco</span>
-        <span class="level">N4</span>
-    </div>
-    <div class="info">
-        <span>0,6 kg / parent</span>
-        <span>MP</span>
-        <span>F05</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">EVR-312</span>
-        <span class="designation">Extrait de romarin</span>
-        <span class="level">N3</span>
-    </div>
-    <div class="info">
-        <span>0,02 kg / parent</span>
-        <span>MP</span>
-        <span>F04</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">FLA-32</span>
-        <span class="designation">Flacon 250 ml</span>
-        <span class="level">N2</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>MP</span>
-        <span>F06</span>
-    </div>
-</div>
-</li>
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">ETQ-33</span>
-        <span class="designation">Étiquette shampoing</span>
-        <span class="level">N2</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>MP</span>
-        <span>F07</span>
-    </div>
-</div>
-</li>
-</ul>
-</details>
-</li>
-
-<!-- BOITE -->
-<li>
-<div class="leaf">
-    <div class="heading">
-        <span class="code">BOI-40</span>
-        <span class="designation">Boîte coffret en carton recyclé</span>
-        <span class="level">N1</span>
-    </div>
-    <div class="info">
-        <span>1 pce / parent</span>
-        <span>MP</span>
-        <span>F07</span>
-    </div>
-</div>
-</li>
-
-</ul>
-</details>
-</li>
-</ul>
-</div>
-
-<p class="footer">
-    BioSkin — Gestion de production | Nomenclature des composants
-</p>
-
+ 
+<script>
+// Format : tirets = niveau | code | désignation | type | quantité
+const DATA = `
+COF-100|Coffret BioSkin Soin Naturel|PF|1 pce
+-CRM-10|Crème visage aloe vera 50 g|PF|1 pce
+--BCR-11|Base crème|SF|0,05 kg
+---PGR-111|Phase grasse|SF|0,02 kg
+----HOL-1111|Huile végétale (olive vierge)|SF|0,012 kg
+-----PRE-11110|Huile brute pressée à froid|SF|0,015 kg
+------NET-111101|Graines nettoyées et triées|SF|0,02 kg
+-------GRA-1111011|Graines de tournesol|MP|0,022 kg
+-------GRA-1111012|Graines de sésame|MP|0,011 kg
+------OLI-111102|Olives lavées et broyées|SF|0,03 kg
+-------FRU-1111021|Fruits d'olive|MP|0,033 kg
+----BKA-1112|Beurre végétal (karité)|SF|0,005 kg
+-----BRU-11120|Beurre brut pressé|SF|0,006 kg
+------NOI-111201|Noix concassées|SF|0,01 kg
+-------NOI-1112011|Noix de karité|MP|0,012 kg
+-----NOI-11122|Fèves de cacao|MP|0,005 kg
+----CIR-1113|Cire naturelle|SF|0,003 kg
+-----MAT-11131|Cire d'abeille brute|MP|0,002 kg
+-----MAT-11132|Cire de carnauba|MP|0,001 kg
+---PAQ-112|Phase aqueuse|SF|0,022 kg
+----GAL-1121|Gel d'aloe vera|SF|0,7 kg
+-----FIL-11213|Gel filtré et stabilisé|SF|0,9 kg
+------GEL-112131|Pulpe extraite|SF|0,8 kg
+-------FAL-1121311|Feuilles filetées|SF|1,0 kg
+--------FAL-11213111|Feuilles d'aloe vera fraîches|MP|1,2 kg
+----EAU-1122|Eau purifiée|SF|0,01 kg
+-----PUR-11223|Eau traitée|SF|0,01 kg
+------FIL-11222|Eau filtrée|SF|0,011 kg
+-------EAU-11221|Eau brute (puits/réseau)|MP|0,012 kg
+----HYD-1123|Hydrolat végétal|SF|0,005 kg
+-----FLV-11231|Fleurs fraîches|MP|0,02 kg
+-----EAU-11232|Eau de distillation|MP|0,03 kg
+-----DIS-11233|Hydrolat récupéré|MP|0,005 kg
+---EML-113|Préparation émulsifiante|SF|0,004 kg
+----EML-1131|Émulsifiant naturel|SF|0,002 kg
+-----HUI-11311|Huile végétale|MP|0,001 kg
+-----GLY-11312|Glycérine végétale|MP|0,0005 kg
+-----MAT-11313|Matière émulsifiante|MP|0,0005 kg
+----STA-1132|Agent stabilisant|SF|0,002 kg
+-----GOM-11321|Gomme xanthane|MP|0,001 kg
+-----AMI-11322|Amidon végétal|MP|0,0008 kg
+-----EAU-11323|Eau purifiée|MP|0,0002 kg
+---ADD-114|Additifs|SF|0,004 kg
+----CON-1141|Conservateur|SF|0,002 kg
+-----MAT-11411|Matière conservatrice|MP|0,0015 kg
+-----SOL-11412|Support adapté|MP|0,0005 kg
+----PAR-1142|Parfum naturel|SF|0,002 kg
+-----FLV-11421|Fleurs aromatiques|MP|0,004 kg
+-----FRT-11422|Fruits aromatiques|MP|0,003 kg
+-----EXT-11423|Extrait aromatique|MP|0,001 kg
+--POT-13|Conditionnement de la crème|EMB|1 pce
+---POT-131|Pot en verre 50 ml|EMB|1 pce
+----MAT-1311|Verre (ou plastique)|SF|0,09 kg
+-----SAB-13111|Sable siliceux|MP|0,06 kg
+-----SOD-13112|Carbonate de soude|MP|0,015 kg
+-----CAL-13113|Calcin de verre recyclé|MP|0,03 kg
+----MAT-1312|Matière de fabrication du pot|MP|0,01 kg
+---COU-132|Couvercle|EMB|1 pce
+---DIS-133|Opercule de protection|EMB|1 pce
+--ETQ-14|Étiquetage crème|EMB|1 jeu
+---ETQ-141|Étiquette principale|EMB|1 pce
+----PAP-1411|Papier adhésif|MP|0,002 kg
+----IMP-1412|Encre d'impression|MP|0,0001 kg
+---ETQ-142|Étiquette secondaire|EMB|1 pce
+-SAV-20|Savon naturel à l'huile d'olive 100 g|PF|1 pce
+--PSA-21|Pâte de savon|SF|0,1 kg
+---SAP-211|Préparation savonneuse|SF|0,09 kg
+----HOL-2111|Huiles végétales|SF|0,06 kg
+-----GRA-21111|Graines oléagineuses|MP|0,04 kg
+-----FRU-21112|Fruits d'olive|MP|0,05 kg
+-----EXT-21113|Huiles extraites|MP|0,02 kg
+----SOU-2112|Soude|SF|0,009 kg
+-----MAT-21121|Matière de fabrication de la soude|MP|0,009 kg
+-----EAU-21122|Eau de préparation|MP|0,02 kg
+----EAU-2113|Eau purifiée|SF|0,02 kg
+-----PUR-21133|Eau traitée|SF|0,02 kg
+------FIL-21132|Eau filtrée|SF|0,021 kg
+-------EAU-21131|Eau brute (puits/réseau)|MP|0,022 kg
+---EVL-212|Préparation et finition|SF|0,01 kg
+----PAR-2121|Parfum naturel|SF|0,003 kg
+-----FLV-21211|Fleurs aromatiques|MP|0,005 kg
+-----EXT-21212|Extrait parfumé|MP|0,002 kg
+----COL-2122|Colorant naturel|SF|0,002 kg
+-----PLT-21221|Plantes colorantes|MP|0,004 kg
+-----EXT-21222|Extrait colorant|MP|0,001 kg
+----EXF-2123|Exfoliant naturel|SF|0,005 kg
+-----NOY-21231|Noyaux de fruits|MP|0,003 kg
+-----GRA-21232|Graines exfoliantes|MP|0,002 kg
+-----BRO-21233|Poudre broyée|MP|0,001 kg
+--EMS-22|Emballage du savon|EMB|1 jeu
+---EMS-221|Étui en carton|EMB|1 pce
+----PAP-2211|Papier cartonné|MP|0,02 kg
+----FIB-2212|Fibres de cellulose|MP|0,01 kg
+---EMS-222|Papier de protection|EMB|1 pce
+---ETQ-223|Étiquette du savon|EMB|1 pce
+-SHA-30|Shampoing aloe-romarin 250 ml|PF|1 pce
+--BSH-31|Base lavante|SF|0,25 L
+---BTE-311|Base tensioactive|SF|0,4 L
+----TEN-3111|Tensioactif doux|SF|0,06 kg
+-----HUI-31111|Huile végétale|MP|0,03 kg
+-----MAT-31112|Matière tensioactive végétale|MP|0,04 kg
+----EAU-3112|Eau purifiée|SF|0,15 L
+-----PUR-31123|Eau traitée|SF|0,15 L
+------FIL-31122|Eau filtrée|SF|0,155 L
+-------EAU-31121|Eau brute (puits/réseau)|MP|0,16 L
+---EVR-312|Préparation enrichissante|SF|0,04 kg
+----HUI-3121|Huile végétale|SF|0,01 kg
+-----GRA-31211|Graines oléagineuses|MP|0,02 kg
+-----EXT-31212|Huile extraite|MP|0,01 kg
+----EXT-3122|Extrait végétal (romarin)|SF|0,015 kg
+-----PLT-31221|Plantes fraîches|MP|0,03 kg
+-----SEC-31222|Plantes séchées|MP|0,01 kg
+-----EXT-31223|Extrait végétal obtenu|MP|0,015 kg
+----PAR-3123|Parfum naturel|SF|0,005 kg
+-----FLV-31231|Fleurs aromatiques|MP|0,008 kg
+-----FRT-31232|Fruits aromatiques|MP|0,006 kg
+-----EXT-31233|Extrait parfumé|MP|0,002 kg
+----CON-3124|Conservateur|SF|0,003 kg
+-----MAT-31241|Matière conservatrice|MP|0,002 kg
+-----SOL-31242|Support adapté|MP|0,001 kg
+--FLA-32|Conditionnement flacon 250 ml|EMB|1 pce
+---FLA-321|Flacon 250 ml|EMB|1 pce
+----MAT-3211|Plastique (ou verre)|SF|0,05 kg
+-----RES-32111|Granulés de PET recyclé|MP|0,05 kg
+-----ADD-32112|Colorant et stabilisant plastique|MP|0,002 kg
+----MAT-3212|Matière de fabrication du flacon|MP|0,01 kg
+---BOU-322|Bouchon|EMB|1 pce
+---DIS-323|Distributeur|EMB|1 pce
+--ETQ-33|Étiquetage shampoing|EMB|1 jeu
+---ETQ-331|Étiquette principale|EMB|1 pce
+---ETQ-332|Étiquette arrière|EMB|1 pce
+-BOI-40|Emballage extérieur du coffret|EMB|1 pce
+--BOI-401|Boîte principale en carton recyclé|EMB|1 pce
+---PAP-4011|Pâte à papier|SF|0,15 kg
+----FIB-40111|Fibres de cellulose|SF|0,12 kg
+-----PAP-401111|Papier recyclé trié|SF|0,13 kg
+------VIE-4011111|Vieux papiers collectés|MP|0,14 kg
+----EAU-40112|Eau de fabrication|MP|0,3 L
+---CAR-4012|Carton fabriqué|SF|0,2 kg
+---IMP-4013|Encre d'impression|MP|0,005 kg
+--BOI-402|Séparateurs intérieurs|EMB|2 pce
+---PAP-4021|Papier cartonné|MP|0,05 kg
+---FIB-4022|Fibres de cellulose|MP|0,03 kg
+---DEC-4023|Éléments découpés|SF|2 pce
+--BOI-403|Papier de calage|EMB|1 pce
+---PAP-4031|Papier brut|MP|0,02 kg
+---ENC-4032|Encre éventuelle|MP|0,001 kg
+--BOI-404|Ruban décoratif|EMB|1 pce
+---FIL-4041|Fil textile|SF|0,5 m
+----FIB-40411|Fibres textiles|MP|0,01 kg
+----COL-40412|Colorant textile|MP|0,001 kg
+---TIS-4042|Tissu tissé|SF|0,5 m
+--BOI-405|Notice d'utilisation|EMB|1 pce
+---PAP-4051|Papier|MP|0,005 kg
+---IMP-4052|Encre d'impression|MP|0,0005 kg
+BAL-50|Baume à lèvres au karité 10 g|PF|1 pce
+-BBA-51|Base baume|SF|0,01 kg
+--=BKA-1112|0,005 kg
+--=CIR-1113|0,002 kg
+--=HOL-1111|0,003 kg
+-TUB-52|Conditionnement du baume|EMB|1 pce
+--TUB-521|Tube en carton recyclé|EMB|1 pce
+---PAP-5211|Carton recyclé|MP|0,008 kg
+--CAP-522|Capuchon|EMB|1 pce
+-ETQ-53|Étiquette du baume|EMB|1 pce
+SER-60|Sérum visage aloe-olive 30 ml|PF|1 pce
+-BSE-61|Base sérum|SF|0,03 L
+--=GAL-1121|0,02 kg
+--=HOL-1111|0,008 kg
+--=PAR-1142|0,001 kg
+-FLS-62|Conditionnement du sérum|EMB|1 pce
+--FLS-621|Flacon compte-gouttes 30 ml|EMB|1 pce
+---VER-6211|Verre ambré|MP|0,05 kg
+--PIP-622|Pipette|EMB|1 pce
+-ETQ-63|Étiquette du sérum|EMB|1 pce
+GDO-70|Gel douche aloe 250 ml|PF|1 pce
+-BGD-71|Base gel douche|SF|0,25 L
+--=BTE-311|0,2 L
+--=GAL-1121|0,03 kg
+--=PAR-3123|0,004 kg
+-=FLA-32|1 jeu
+-ETQ-73|Étiquette du gel douche|EMB|1 pce
+COF-200|Coffret Découverte|PF|1 pce
+-=SAV-20|1 pce
+-=BAL-50|1 pce
+-=SER-60|1 pce
+-=BOI-40|1 pce
+`.trim().split("\n");
+ 
+const root = {kids:[]}, stack = [root], orig = {}, refs = {};
+DATA.forEach(l=>{
+  const d = l.match(/^-*/)[0].length, f = l.slice(d).split("|");
+  const n = f[0][0]=="=" ? {code:f[0].slice(1),qty:f[1],d,kids:[],ref:1} : {code:f[0],name:f[1],type:f[2],qty:f[3],d,kids:[]};
+  if(!n.ref && !orig[n.code]) orig[n.code]=n;
+  stack.length = d+1; stack[d].kids.push(n); stack[d+1] = n;
+});
+// Article réutilisé (=CODE) : on recopie sa décomposition complète
+const cp=(o,d)=>({...o,d,kids:o.kids.map(k=>cp(k,d+1))});
+function res(n){
+  if(n.ref){const o=orig[n.code];refs[n.code]=(refs[n.code]||0)+1;Object.assign(n,{name:o.name,type:o.type,ref:0,sh:1,kids:o.kids.map(k=>cp(k,n.d+1))});}
+  n.kids.forEach(res);
+}
+root.kids.forEach(res);
+ 
+const LABEL={PF:"Produit fini",SF:"Semi-fini",MP:"Matière première",EMB:"Emballage"};
+let total=0,maxD=0,byType={},byLvl={},seen=new Set();
+function count(n){byLvl[n.d]=(byLvl[n.d]||0)+1;maxD=Math.max(maxD,n.d);if(!seen.has(n.code)){seen.add(n.code);total++;byType[n.type]=(byType[n.type]||0)+1}n.kids.forEach(count)}
+function size(n){return 1+n.kids.reduce((s,k)=>s+size(k),0)}
+root.kids.forEach(count);
+ 
+function row(n){
+  const sub = n.kids.length ? `<span class="cnt">${size(n)-1} composants</span>` : "";
+  return `<div class="row l${n.d}" style="--c:var(--l${n.d})"><span class="lv">N${n.d}</span><span class="code">${n.code}</span><span class="nm">${n.name}</span>${sub}${(n.sh||refs[n.code])?'<span class="sh">♻ partagé</span>':''}<span class="t ${n.type}">${n.type}</span><span class="q">${n.qty}</span></div>`;
+}
+function node(n){
+  if(!n.kids.length) return `<li>${row(n)}</li>`;
+  return `<li><details open data-d="${n.d}"><summary>${row(n)}</summary><ul>${n.kids.map(node).join("")}</ul></details></li>`;
+}
+document.getElementById("tree").innerHTML = root.kids.map(node).join("");
+ 
+const cols=i=>`var(--l${i})`;
+document.getElementById("lvls").innerHTML = Array.from({length:maxD+1},(_,i)=>
+  `<span class="lv-chip" style="background:${cols(i)}">Niveau ${i}${i==0?" – Produits vendus":i==1?" – Composants directs":i==maxD?" – Matières premières":""} · ${byLvl[i]}</span>`).join("");
+document.getElementById("stats").innerHTML =
+  [[total,"articles distincts"],[maxD+1,"niveaux"],[byType.PF,"produits finis"],[byType.SF,"semi-finis"],[byType.MP,"matières premières"],[byType.EMB,"emballages"]]
+  .map(([v,t])=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`).join("");
+ 
+const dets = [...document.querySelectorAll("details")];
+function setAll(v){dets.forEach(d=>d.open=v);}
+function showTo(lvl){dets.forEach(d=>d.open = +d.dataset.d < lvl);}
+const ctrl=document.getElementById("ctrl");
+ctrl.innerHTML = `<button onclick="setAll(true)">Tout déplier</button><button onclick="setAll(false)">Tout replier</button>`+
+  Array.from({length:maxD},(_,i)=>`<button onclick="showTo(${i+1})">Jusqu'au niveau ${i+1}</button>`).join("");
+</script>
 </body>
 </html>
+ 
